@@ -81,7 +81,7 @@
           <button class="boton boton-buscar" id="consultar-reporte-solicitudes" data-js="consultar-reporte-solicitudes" type="submit"><svg class="icono-accion" viewBox="0 0 24 24" aria-hidden="true"><path d="M10 3a7 7 0 0 1 5.6 11.2l5.6 5.6-1.4 1.4-5.6-5.6A7 7 0 1 1 10 3Zm0 2a5 5 0 1 0 0 10 5 5 0 0 0 0-10Z"/></svg>Consultar</button>
         </form>
       </div>
-      <!-- JS: mostrará los resultados que devuelva la API -->
+      <!-- JS: mostrará los resultados que devuelva la API (vacía hasta consultar) -->
       <div class="tabla-contenedor" id="tabla-reporte-solicitudes" data-js="tabla-reporte-solicitudes">
         <table class="tabla tabla-barras">
           <thead><tr><th scope="col">Mes</th><th scope="col">Estado</th><th scope="col">Cantidad</th></tr></thead>
@@ -91,6 +91,7 @@
           </tbody>
         </table>
       </div>
+      <p class="mensaje" data-js="mensaje-reporte-solicitudes" hidden></p>
     </section>
 
     <section class="seccion-reporte" aria-labelledby="titulo-asistencia">
@@ -106,7 +107,7 @@
           <button class="boton boton-buscar" id="consultar-reporte-asistencia" data-js="consultar-reporte-asistencia" type="submit"><svg class="icono-accion" viewBox="0 0 24 24" aria-hidden="true"><path d="M10 3a7 7 0 0 1 5.6 11.2l5.6 5.6-1.4 1.4-5.6-5.6A7 7 0 1 1 10 3Zm0 2a5 5 0 1 0 0 10 5 5 0 0 0 0-10Z"/></svg>Consultar</button>
         </form>
       </div>
-      <!-- JS: mostrará los resultados que devuelva la API -->
+      <!-- JS: mostrará los resultados que devuelva la API (vacía hasta consultar) -->
       <div class="tabla-contenedor" id="tabla-reporte-asistencia" data-js="tabla-reporte-asistencia">
         <table class="tabla tabla-barras">
           <thead><tr><th scope="col">Estudiante</th><th scope="col">Materia</th><th scope="col">Curso</th><th scope="col">Presentes</th><th scope="col">Ausentes</th><th scope="col">Tardanzas</th><th scope="col">Excusas</th><th scope="col">% asistencia</th></tr></thead>
@@ -116,8 +117,10 @@
           </tbody>
         </table>
       </div>
+      <p class="mensaje" data-js="mensaje-reporte-asistencia" hidden></p>
     </section>
   </main>
   <script type="module" src="../js/marco.js"></script>
+  <script type="module" src="../js/admin-reportes.js"></script>
 </body>
 </html>
