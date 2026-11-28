@@ -52,7 +52,11 @@ async function iniciarSesion(evento) {
     location.assign(inicio);
   } catch (error) {
     borrarSesion();
-    mostrarEnLogin(error.message, "error", error.status === 403);
+    // Solo la cuenta sin activar ofrece «Reenviar activación»; otros 403
+    // (contraseña restablecida por un administrador) no la necesitan.
+    const sinActivar =
+      error.status === 403 && /no está activa/i.test(error.message ?? "");
+    mostrarEnLogin(error.message, "error", sinActivar);
   } finally {
     botonLogin.disabled = false;
   }
