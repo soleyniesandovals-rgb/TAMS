@@ -53,26 +53,6 @@ async function iniciarSolicitudes() {
     return `${anio}-${mes}-${dia}`;
   }
 
-  function fechaLegible(fecha) {
-    if (!fecha) {
-      return "";
-    }
-    const valor = new Date(fecha);
-    return Number.isNaN(valor.getTime())
-      ? ""
-      : valor.toLocaleDateString("es-DO");
-  }
-
-  function tipoLegible(tipo) {
-    if (tipo === "acceso-reportes") {
-      return "Acceso a reportes";
-    }
-    if (tipo === "corregir-calificacion") {
-      return "Corregir calificación";
-    }
-    return String(tipo ?? "");
-  }
-
   function nombreSolicitante(solicitud) {
     const id = solicitud?.solicitanteId;
     const cuenta = cuentas.find((item) => item?.id === id);
@@ -274,4 +254,25 @@ function crearVentanaVer(solicitud, molde, nombre) {
   });
 
   return ventana;
+}
+
+// Funciones de presentación compartidas por la tabla y la ventana de detalle.
+function fechaLegible(fecha) {
+  if (!fecha) {
+    return "";
+  }
+  const valor = new Date(fecha);
+  return Number.isNaN(valor.getTime())
+    ? ""
+    : valor.toLocaleDateString("es-DO");
+}
+
+function tipoLegible(tipo) {
+  if (tipo === "acceso-reportes") {
+    return "Acceso a reportes";
+  }
+  if (tipo === "corregir-calificacion") {
+    return "Corregir calificación";
+  }
+  return String(tipo ?? "");
 }
