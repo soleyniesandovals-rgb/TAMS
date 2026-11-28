@@ -71,12 +71,13 @@
       <!-- JS: consultará la cola en la API con el estado elegido -->
       <form class="barra-busqueda" id="filtros-correos" data-js="filtros-correos">
         <label class="texto-oculto" for="correos-estado">Estado</label>
-        <select class="campo-pildora campo-chico" id="correos-estado" name="estado"><option value="">Todos</option><option>Pendiente</option><option>Enviado</option><option>Fallido</option></select>
+        <select class="campo-pildora campo-chico" id="correos-estado" name="estado"><option value="">Todos</option><option>Pendiente</option><option>Enviando</option><option>Enviado</option><option>Fallido</option></select>
         <!-- JS: ejecutará la búsqueda de correos -->
         <button class="boton boton-buscar" id="correos-buscar" data-js="buscar-correos" type="submit"><svg class="icono-accion" viewBox="0 0 24 24" aria-hidden="true"><path d="M10 3a7 7 0 0 1 5.6 11.2l5.6 5.6-1.4 1.4-5.6-5.6A7 7 0 1 1 10 3Zm0 2a5 5 0 1 0 0 10 5 5 0 0 0 0-10Z"/></svg>Buscar</button>
       </form>
     </div>
 
+    <p class="mensaje" data-js="mensaje-pagina" hidden></p>
     <!-- JS: cargará el resumen de la cola; la API no devuelve el cuerpo del correo -->
     <div class="tabla-contenedor" id="tabla-correos" data-js="tabla-correos">
       <table class="tabla tabla-barras">
@@ -87,7 +88,9 @@
         </tbody>
       </table>
     </div>
+    <p class="mensaje mensaje-vacio" data-js="mensaje-sin-correos" hidden>No hay correos con ese estado.</p>
   </main>
   <script type="module" src="../js/marco.js"></script>
+  <script type="module" src="../js/admin-correos.js"></script>
 </body>
 </html>
