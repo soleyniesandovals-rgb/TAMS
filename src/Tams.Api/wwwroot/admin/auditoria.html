@@ -71,9 +71,9 @@
       <!-- JS: consultará el historial de auditoría con los filtros elegidos (solo lectura) -->
       <form class="barra-busqueda" id="filtros-auditoria" data-js="filtros-auditoria">
         <label class="texto-oculto" for="auditoria-usuario">Usuario</label>
-        <input class="campo-pildora campo-chico" id="auditoria-usuario" name="usuarioId" type="search" placeholder="Usuario">
+        <select class="campo-pildora campo-chico" id="auditoria-usuario" name="usuarioId"><option value="">Todos los usuarios</option></select>
         <label class="texto-oculto" for="auditoria-entidad">Entidad</label>
-        <input class="campo-pildora campo-chico" id="auditoria-entidad" name="entidad" type="search" placeholder="Entidad">
+        <select class="campo-pildora campo-chico" id="auditoria-entidad" name="entidad"><option value="">Todas las entidades</option></select>
         <label class="texto-oculto" for="auditoria-desde">Desde</label>
         <input class="campo-pildora campo-chico" id="auditoria-desde" name="desde" type="date" title="Desde">
         <label class="texto-oculto" for="auditoria-hasta">Hasta</label>
@@ -83,6 +83,7 @@
       </form>
     </div>
 
+    <p class="mensaje" data-js="mensaje-pagina" hidden></p>
     <p class="campo-ayuda">El historial no se puede editar ni borrar.</p>
     <!-- JS: mostrará el historial que devuelva la API -->
     <div class="tabla-contenedor" id="tabla-auditoria" data-js="tabla-auditoria">
@@ -94,7 +95,9 @@
         </tbody>
       </table>
     </div>
+    <p class="mensaje mensaje-vacio" data-js="mensaje-sin-registros" hidden>No hay registros con esos filtros.</p>
   </main>
   <script type="module" src="../js/marco.js"></script>
+  <script type="module" src="../js/admin-auditoria.js"></script>
 </body>
 </html>
