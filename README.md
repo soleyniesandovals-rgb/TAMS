@@ -186,8 +186,9 @@ Migraciones de Core y Negocio aplicadas correctamente en el intento 1.
 
 El servicio `db` aparece como `healthy`; `app` y `correos` como `Up`. Si
 `app` todavía no ha aplicado las migraciones, espera unos segundos y repite
-el segundo comando. La API no tiene una interfaz web propia: se prueba con
-las rutas HTTP de este documento.
+el segundo comando. La interfaz web se abre en http://localhost:5132 (ver
+[Interfaz web (frontend)](#interfaz-web-frontend)); la API también se puede
+probar con las rutas HTTP de este documento.
 
 ### 4. Detén el entorno
 
