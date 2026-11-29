@@ -548,6 +548,105 @@ distintos de 1 y 2. Para consultar los ids reales:
 docker compose exec db /opt/mssql-tools18/bin/sqlcmd -S localhost -U sa -P "<la MSSQL_SA_PASSWORD de tu .env>" -C -I -d Tams -Q "SELECT Id, Nombre FROM negocio.AniosEscolares; SELECT Id, Nombre, Apellido FROM negocio.Estudiantes; SELECT Id, Nombre FROM negocio.Materias;"
 ```
 
+## Interfaz web (frontend)
+
+La API sirve también una interfaz web hecha con HTML, CSS y JavaScript sin
+framework (`src/Tams.Api/wwwroot`). Se abre en la misma dirección que la API:
+
+**http://localhost:5132**
+
+Como la interfaz y la API comparten origen, no hace falta configurar CORS ni
+otro servidor. Para usarla no se escribe ningún comando más: basta con el
+[Inicio rápido con Docker](#inicio-rápido-con-docker).
+
+### Cómo está hecha
+
+- **Una pantalla por archivo HTML.** Las públicas están en la raíz de `wwwroot`
+  y las privadas en `docente/` y `admin/`. Cada pantalla carga su módulo de
+  `wwwroot/js` (por ejemplo `docente-calificar.js` o `admin-usuarios.js`).
+- **Piezas comunes:**
+  - `js/api.js`: hace todas las llamadas y, ante un error, muestra solo el
+    `{mensaje}` de la API (RD-08);
+  - `js/sesion.js`: guarda el token JWT en `sessionStorage`;
+  - `js/marco.js`: muestra el usuario, la campana de notificaciones y el
+    cierre de sesión, y redirige según el rol;
+  - `js/ui.js`: avisos y moldes.
+- **Ninguna regla de negocio en el navegador (RD-02).** La API valida y
+  calcula: el acumulado, el orden de los periodos, el mínimo por RA, las
+  transiciones de las calificaciones, los permisos y las fechas válidas. La
+  pantalla solo muestra lo que responde la API y su mensaje de error.
+- **Sin `innerHTML` con datos de la API:** todo el texto se escribe con
+  `textContent`.
+- **Fechas (RD-11):** la API trabaja en UTC y la pantalla convierte a la hora
+  local del navegador. Las fechas sin hora (`aaaa-mm-dd`) se muestran tal
+  cual, sin convertir.
+- **Ventanas:** son ventanas CSS con `:target`. Abrir o cerrar una ventana
+  con su enlace añade un paso al botón «Atrás» del navegador.
+
+### Primer recorrido en una base limpia
+
+1. Levanta el entorno con el [Inicio rápido con Docker](#inicio-rápido-con-docker).
+2. Crea el primer Administrador
+   ([Crear el primer Administrador dentro del contenedor](#crear-el-primer-administrador-dentro-del-contenedor)).
+   Ese paso necesita SQL porque nadie puede darse a sí mismo el rol de
+   Administrador.
+3. Registra y activa al docente y carga los
+   [Datos de demostración](#datos-de-demostración).
+4. Abre **http://localhost:5132**, inicia sesión como
+   `admin@ejemplo.com` / `Admin123!` y recorre el menú del Administrador.
+5. Cierra sesión (menú de la esquina superior derecha) y entra como
+   `docente@ejemplo.com` / `Docente123!`.
+
+También puedes registrar cuentas desde la pantalla **Registrarse**. Sin SMTP,
+el enlace de activación aparece en el log del servicio `correos`
+([Correos sin SMTP](#correos-sin-smtp-leer-el-enlace-y-el-código-en-el-log)).
+Ese enlace abre la pantalla de iniciar sesión y activa la cuenta.
+
+### Pantallas
+
+| Rol | Pantalla | Qué hace |
+|---|---|---|
+| Público | Iniciar sesión / Registrarse | Inicio de sesión, registro, reenvío de la activación y activación por enlace. |
+| Público | Recuperar contraseña | Tres pasos: correo, código recibido y contraseña nueva. |
+| Los dos | Inicio | Saludo y próximos eventos (eventos propios y feriados, si Calendarific está configurado). |
+| Los dos | Mi cuenta, Documentos, Notificaciones | Cambiar la contraseña; subir, descargar y eliminar documentos; leer notificaciones y elegir si llegan también por correo. |
+| Docente | Materias, Cursos | Asignaciones del docente por materia y por curso, con acceso a pasar lista y calificar. |
+| Docente | Asistencia | Lista de una fecha (hoy por defecto). Si la lista ya está guardada, se abre bloqueada con el botón **Editar** y el aviso «Editada el …» en hora local. |
+| Docente | Calificar | Una ventana por estudiante: periodo o RA, nota (**los RA se califican sobre 100**), acumulado calculado por la API al guardar, y acciones según el estado (ver abajo). |
+| Docente | Calificaciones | Tabla de solo lectura por curso, sección y materia, con la nota efectiva y el acumulado. |
+| Docente | Solicitudes | Solicitar los permisos `corregir-calificacion` y `acceso-reportes` y ver su estado. |
+| Administrador | Usuarios | Cambiar el rol, desactivar o reactivar, enviar un código de recuperación y reenviar la activación (a los inactivos). |
+| Administrador | Solicitudes | Aprobar o rechazar (con motivo obligatorio) las solicitudes pendientes; filtro por fecha. |
+| Administrador | Materias | Crear materias básicas o técnicas con sus RA, sus puntos y su mínimo opcional (0 a 100). |
+| Administrador | Cursos, Estudiantes del curso | Crear cursos del año activo e inscribir estudiantes (cédula de 11 dígitos, con o sin guiones). La lista no muestra cédulas. |
+| Administrador | Asignaciones | Asignar un docente (o un Administrador que también da clases) a una materia y un curso. |
+| Administrador | Calendario | Mes de lunes a viernes con feriados y eventos; crear y borrar eventos; crear y activar años escolares. |
+| Administrador | Cola de correos, Reportes, Auditoría | Consultas de solo lectura con filtros. |
+
+**Acciones de la ventana Calificar según el estado de la nota:**
+
+| Estado | Botones |
+|---|---|
+| Sin nota o `Borrador` | **Borrador** (registra o cambia la nota) y **Enviar** |
+| `Enviada` | **Publicar** |
+| `Publicada` | **Recuperación**, **Cerrar nota** y **Corregir** (este último exige el permiso `corregir-calificacion` aprobado). La API decide cuál procede y muestra su mensaje si no. |
+| `EnRecuperacion` | Campo **Recuperación** y **Cerrar nota** |
+| `Cerrada` | Solo lectura |
+
+Además, **Enviar todas** y **Publicar todas** procesan en serie las notas del
+curso que estén en `Borrador` o en `Enviada`, respectivamente.
+
+**Administrador que también da clases (B10):** si el Administrador tiene
+asignaciones, su menú muestra el selector **Docente | Administrador** para
+pasar a las pantallas del docente. Ahí solo ve sus propias asignaciones.
+
+### Si algo no se ve actualizado
+
+El navegador puede guardar en caché los archivos JavaScript. Después de
+reconstruir el contenedor, recarga con **Ctrl+F5**. Si una pantalla sigue
+mostrando datos de ejemplo o selects vacíos, abre las herramientas (F12) →
+**Network** → marca **Disable cache** y recarga con las herramientas abiertas.
+
 ## Verificación de los seis frentes con el contenedor
 
 Todos los comandos de esta sección funcionan contra el contenedor en
