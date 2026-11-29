@@ -330,6 +330,9 @@ a { color: var(--color-principal); }
 .enlace-cerrar:hover { text-decoration: underline; }
 
 .selector-vista { margin: 0 0 var(--espacio-2); font-size: 0.9rem; }
+.selector-vista { color: #fff; }
+.selector-vista a { color: #fff; opacity: 0.75; text-decoration: underline; }
+.selector-vista a[aria-current="page"] { opacity: 1; font-weight: 700; text-decoration: none; }
 
 /* ---------- 6. Títulos de página ---------- */
 .titulo-pagina {

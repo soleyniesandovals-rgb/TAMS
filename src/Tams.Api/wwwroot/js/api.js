@@ -42,6 +42,8 @@ function nombreDescargado(disposicion) {
 /**
  * Llama a un endpoint relativo al mismo origen y devuelve su JSON.
  * RD-08: los errores se reducen al mensaje que envió la API, sin detalles internos.
+ * Se lee {mensaje}; en las rutas que responden ProblemDetails (años escolares),
+ * el texto útil está en detail y title es solo el encabezado genérico.
  */
 export async function pedir(metodo, ruta, cuerpo) {
   const cabeceras = {};
@@ -79,6 +81,7 @@ export async function pedir(metodo, ruta, cuerpo) {
   if (!respuesta.ok) {
     const mensaje =
       textoUtil(datos?.mensaje) ??
+      textoUtil(datos?.detail) ??
       textoUtil(datos?.title) ??
       "No se pudo completar la operación.";
     const error = new Error(mensaje);
@@ -126,6 +129,7 @@ export async function descargar(ruta) {
 
     const mensaje =
       textoUtil(datos?.mensaje) ??
+      textoUtil(datos?.detail) ??
       textoUtil(datos?.title) ??
       "No se pudo completar la operación.";
     const error = new Error(mensaje);

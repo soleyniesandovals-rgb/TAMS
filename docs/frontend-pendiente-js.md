@@ -223,7 +223,7 @@ validación de la pantalla no debe ser la única barrera.
 | --- | --- | --- | --- | --- |
 | `contador-notificaciones` | `a#contador-notificaciones` | Consultará a la API cuántas notificaciones no leídas tiene el administrador | `GET /api/notificaciones` | F1 ✅ |
 | `usuario-actual` | `span#usuario-actual` | Tomará el nombre, el rol y el correo del administrador autenticado desde la API | `GET /api/cuentas/yo` | F1 ✅ |
-| `selector-vista` | `p#selector-vista` | Solo para un Administrador con asignaciones; el backend ya lo permite (B10 ✅), falta la pantalla (F5) | `GET /api/cuentas/yo` y `GET /api/asignaciones` | F5 (backend B10 ✅) |
+| `selector-vista` | `p#selector-vista` | En las pantallas del Administrador aparece si `GET /api/docente/asignaciones` devuelve alguna; en las del docente, `marco.js` lo añade siempre a un Administrador para volver | `GET /api/docente/asignaciones` | F5b ✅ (backend B10 ✅) |
 | `cerrar-sesion` | `a#cerrar-sesion` | Cerrará la sesión en la API y volverá a la pantalla pública | `POST /api/cuentas/logout` | F1 ✅ |
 | `proximos-eventos` | `ul#proximos-eventos` | Muestra los próximos eventos propios y los feriados desde hoy hasta el fin del año activo | `GET /api/eventos/proximos` | F3 ✅ |
 
@@ -233,7 +233,7 @@ validación de la pantalla no debe ser la única barrera.
 | --- | --- | --- | --- | --- |
 | `contador-notificaciones` | `a#contador-notificaciones` | Consultará a la API cuántas notificaciones no leídas tiene el administrador | `GET /api/notificaciones` | F1 ✅ |
 | `usuario-actual` | `span#usuario-actual` | Tomará el nombre, el rol y el correo del administrador autenticado desde la API | `GET /api/cuentas/yo` | F1 ✅ |
-| `selector-vista` | `p#selector-vista` | Solo para un Administrador con asignaciones; el backend ya lo permite (B10 ✅), falta la pantalla (F5) | `GET /api/cuentas/yo` y `GET /api/asignaciones` | F5 (backend B10 ✅) |
+| `selector-vista` | `p#selector-vista` | En las pantallas del Administrador aparece si `GET /api/docente/asignaciones` devuelve alguna; en las del docente, `marco.js` lo añade siempre a un Administrador para volver | `GET /api/docente/asignaciones` | F5b ✅ (backend B10 ✅) |
 | `cerrar-sesion` | `a#cerrar-sesion` | Cerrará la sesión en la API y volverá a la pantalla pública | `POST /api/cuentas/logout` | F1 ✅ |
 | `buscar-usuarios` | `form#buscar-usuarios`, `button#buscar-usuarios-boton` | Filtra en cliente por nombre o correo | `GET /api/cuentas` (filtrar en cliente) | F5 ✅ |
 | `tabla-usuarios` | `div#tabla-usuarios` | Carga los usuarios con ids reales en filas y ventanas | `GET /api/cuentas` | F5 ✅ |
@@ -252,7 +252,7 @@ validación de la pantalla no debe ser la única barrera.
 | --- | --- | --- | --- | --- |
 | `contador-notificaciones` | `a#contador-notificaciones` | Consultará a la API cuántas notificaciones no leídas tiene el administrador | `GET /api/notificaciones` | F1 ✅ |
 | `usuario-actual` | `span#usuario-actual` | Tomará el nombre, el rol y el correo del administrador autenticado desde la API | `GET /api/cuentas/yo` | F1 ✅ |
-| `selector-vista` | `p#selector-vista` | Solo para un Administrador con asignaciones; el backend ya lo permite (B10 ✅), falta la pantalla (F5) | `GET /api/cuentas/yo` y `GET /api/asignaciones` | F5 (backend B10 ✅) |
+| `selector-vista` | `p#selector-vista` | En las pantallas del Administrador aparece si `GET /api/docente/asignaciones` devuelve alguna; en las del docente, `marco.js` lo añade siempre a un Administrador para volver | `GET /api/docente/asignaciones` | F5b ✅ (backend B10 ✅) |
 | `cerrar-sesion` | `a#cerrar-sesion` | Cerrará la sesión en la API y volverá a la pantalla pública | `POST /api/cuentas/logout` | F1 ✅ |
 | `filtros-solicitudes` | `form#filtros-solicitudes` | Filtra por fecha local en cliente (desde/hasta inclusivos); vacío = sin límite | `GET /api/permisos/pendientes` (filtrar en cliente) | F5 ✅ |
 | `buscar-solicitudes` | `button#solicitudes-buscar` | Ejecuta el filtro en cliente sobre la lista de pendientes | `GET /api/permisos/pendientes` | F5 ✅ |
@@ -271,7 +271,7 @@ validación de la pantalla no debe ser la única barrera.
 | --- | --- | --- | --- | --- |
 | `contador-notificaciones` | `a#contador-notificaciones` | Consultará a la API cuántas notificaciones no leídas tiene el administrador | `GET /api/notificaciones` | F1 ✅ |
 | `usuario-actual` | `span#usuario-actual` | Tomará el nombre, el rol y el correo del administrador autenticado desde la API | `GET /api/cuentas/yo` | F1 ✅ |
-| `selector-vista` | `p#selector-vista` | Solo para un Administrador con asignaciones; el backend ya lo permite (B10 ✅), falta la pantalla (F5) | `GET /api/cuentas/yo` y `GET /api/asignaciones` | F5 (backend B10 ✅) |
+| `selector-vista` | `p#selector-vista` | En las pantallas del Administrador aparece si `GET /api/docente/asignaciones` devuelve alguna; en las del docente, `marco.js` lo añade siempre a un Administrador para volver | `GET /api/docente/asignaciones` | F5b ✅ (backend B10 ✅) |
 | `cerrar-sesion` | `a#cerrar-sesion` | Cerrará la sesión en la API y volverá a la pantalla pública | `POST /api/cuentas/logout` | F1 ✅ |
 | `buscar-materias` | `form#buscar-materias`, `button#buscar-materias-boton` | Filtra las materias por nombre en cliente | `GET /api/materias` (filtrar en cliente) | F5 ✅ |
 | `crear-materia` | `a#crear-materia` | Abre la ventana para crear una materia nueva | No aplica (solo `:target`) | F5 ✅ |
@@ -289,7 +289,7 @@ validación de la pantalla no debe ser la única barrera.
 | --- | --- | --- | --- | --- |
 | `contador-notificaciones` | `a#contador-notificaciones` | Consultará a la API cuántas notificaciones no leídas tiene el administrador | `GET /api/notificaciones` | F1 ✅ |
 | `usuario-actual` | `span#usuario-actual` | Tomará el nombre, el rol y el correo del administrador autenticado desde la API | `GET /api/cuentas/yo` | F1 ✅ |
-| `selector-vista` | `p#selector-vista` | Solo para un Administrador con asignaciones; el backend ya lo permite (B10 ✅), falta la pantalla (F5) | `GET /api/cuentas/yo` y `GET /api/asignaciones` | F5 (backend B10 ✅) |
+| `selector-vista` | `p#selector-vista` | En las pantallas del Administrador aparece si `GET /api/docente/asignaciones` devuelve alguna; en las del docente, `marco.js` lo añade siempre a un Administrador para volver | `GET /api/docente/asignaciones` | F5b ✅ (backend B10 ✅) |
 | `cerrar-sesion` | `a#cerrar-sesion` | Cerrará la sesión en la API y volverá a la pantalla pública | `POST /api/cuentas/logout` | F1 ✅ |
 | `buscar-cursos` | `form#buscar-cursos`, `button#buscar-cursos-boton` | Filtra las tarjetas por curso o sección en cliente | `GET /api/cursos` (filtrar en cliente) | F5 ✅ |
 | `crear-curso` | `a#crear-curso` | Abre la ventana para crear un curso | No aplica (solo `:target`) | F5 ✅ |
@@ -305,7 +305,7 @@ validación de la pantalla no debe ser la única barrera.
 | --- | --- | --- | --- | --- |
 | `contador-notificaciones` | `a#contador-notificaciones` | Consultará a la API cuántas notificaciones no leídas tiene el administrador | `GET /api/notificaciones` | F1 ✅ |
 | `usuario-actual` | `span#usuario-actual` | Tomará el nombre, el rol y el correo del administrador autenticado desde la API | `GET /api/cuentas/yo` | F1 ✅ |
-| `selector-vista` | `p#selector-vista` | Solo para un Administrador con asignaciones; el backend ya lo permite (B10 ✅), falta la pantalla (F5) | `GET /api/cuentas/yo` y `GET /api/asignaciones` | F5 (backend B10 ✅) |
+| `selector-vista` | `p#selector-vista` | En las pantallas del Administrador aparece si `GET /api/docente/asignaciones` devuelve alguna; en las del docente, `marco.js` lo añade siempre a un Administrador para volver | `GET /api/docente/asignaciones` | F5b ✅ (backend B10 ✅) |
 | `cerrar-sesion` | `a#cerrar-sesion` | Cerrará la sesión en la API y volverá a la pantalla pública | `POST /api/cuentas/logout` | F1 ✅ |
 | `inscribir-estudiante` | `a#inscribir-estudiante` | Abre la ventana para inscribir un estudiante en el curso | No aplica (solo `:target`) | F5 ✅ |
 | `tabla-estudiantes-curso` | `div#tabla-estudiantes-curso` | Carga ##/Nombres/Apellidos (sin columna Cédula); si está vacío, «Este curso no tiene estudiantes.» | `GET /api/cursos` para el título y `GET /api/cursos/{cursoId}/estudiantes` | F5 ✅ |
@@ -318,7 +318,7 @@ validación de la pantalla no debe ser la única barrera.
 | --- | --- | --- | --- | --- |
 | `contador-notificaciones` | `a#contador-notificaciones` | Consultará a la API cuántas notificaciones no leídas tiene el administrador | `GET /api/notificaciones` | F1 ✅ |
 | `usuario-actual` | `span#usuario-actual` | Tomará el nombre, el rol y el correo del administrador autenticado desde la API | `GET /api/cuentas/yo` | F1 ✅ |
-| `selector-vista` | `p#selector-vista` | Solo para un Administrador con asignaciones; el backend ya lo permite (B10 ✅), falta la pantalla (F5) | `GET /api/cuentas/yo` y `GET /api/asignaciones` | F5 (backend B10 ✅) |
+| `selector-vista` | `p#selector-vista` | En las pantallas del Administrador aparece si `GET /api/docente/asignaciones` devuelve alguna; en las del docente, `marco.js` lo añade siempre a un Administrador para volver | `GET /api/docente/asignaciones` | F5b ✅ (backend B10 ✅) |
 | `cerrar-sesion` | `a#cerrar-sesion` | Cerrará la sesión en la API y volverá a la pantalla pública | `POST /api/cuentas/logout` | F1 ✅ |
 | `filtros-asignaciones` | `form#filtros-asignaciones` | Filtra por docente y curso en cliente | `GET /api/asignaciones` (filtrar en cliente) | F5 ✅ |
 | `buscar-asignaciones` | `button#asignaciones-buscar` | Ejecuta el filtro en cliente sobre la lista de asignaciones | `GET /api/asignaciones` | F5 ✅ |
@@ -334,21 +334,21 @@ validación de la pantalla no debe ser la única barrera.
 | --- | --- | --- | --- | --- |
 | `contador-notificaciones` | `a#contador-notificaciones` | Consultará a la API cuántas notificaciones no leídas tiene el administrador | `GET /api/notificaciones` | F1 ✅ |
 | `usuario-actual` | `span#usuario-actual` | Tomará el nombre, el rol y el correo del administrador autenticado desde la API | `GET /api/cuentas/yo` | F1 ✅ |
-| `selector-vista` | `p#selector-vista` | Solo para un Administrador con asignaciones; el backend ya lo permite (B10 ✅), falta la pantalla (F5) | `GET /api/cuentas/yo` y `GET /api/asignaciones` | F5 (backend B10 ✅) |
+| `selector-vista` | `p#selector-vista` | En las pantallas del Administrador aparece si `GET /api/docente/asignaciones` devuelve alguna; en las del docente, `marco.js` lo añade siempre a un Administrador para volver | `GET /api/docente/asignaciones` | F5b ✅ (backend B10 ✅) |
 | `cerrar-sesion` | `a#cerrar-sesion` | Cerrará la sesión en la API y volverá a la pantalla pública | `POST /api/cuentas/logout` | F1 ✅ |
-| `lista-anios-escolares` | `ul#lista-anios-escolares` | Cargará los años escolares y marcará el activo desde la API | `GET /api/anios-escolares` | F5 |
-| `crear-anio-escolar` | `a#crear-anio-escolar` | Abrirá la ventana para crear un año escolar | No aplica (solo `:target`) | F5 |
-| `activar-anio-escolar` | `a#activar-anio-escolar` | Abrirá la confirmación para activar el año escolar elegido | No aplica (solo `:target`) | F5 |
-| `navegacion-mes` | `p#navegacion-mes` | Cambiará el mes consultado a la API | `GET /api/anios-escolares/{id}/dias-lectivos` | F5 |
-| `calendario-mes` | `div#calendario-mes` | Mostrará los eventos propios del mes y los feriados del calendario lectivo | `GET /api/eventos?anioEscolarId={id}` y `GET /api/anios-escolares/{id}/dias-lectivos` | F5 (backend B8 ✅) |
-| `borrar-evento` | `a#borrar-feriado-9`, `a#borrar-evento-11` | Solo eventos; los feriados vienen de Calendarific y no se borran (F5 quitará el enlace en los feriados) | No aplica (solo `:target`) | F5 (backend B8 ✅) |
-| `crear-evento` | `a#dia-9`, `a#dia-10`, `a#dia-11`, `a#dia-12`, `a#dia-13`, `a#dia-16`, `a#dia-17`, `a#dia-18`, `a#dia-19`, `a#dia-20` | Abrirá la ventana para crear un evento en esta fecha | No aplica (solo `:target`) | F5 (backend B8 ✅) |
-| `form-crear-anio` | `form#form-crear-anio` | Validará las fechas y creará el año escolar mediante la API | `POST /api/anios-escolares` | F5 |
-| `aceptar-anio` | `button#aceptar-anio` | Guardará el año escolar nuevo mediante la API | `POST /api/anios-escolares` | F5 |
-| `confirmar-activar-anio` | `a#confirmar-activar-anio` | Activará el año escolar elegido mediante la API | `POST /api/anios-escolares/{id}/activar` | F5 |
-| `form-crear-evento` | `form#form-crear-evento` | Guardará el evento en la fecha elegida mediante la API | `POST /api/eventos` | F5 (backend B8 ✅) |
-| `guardar-evento` | `button#guardar-evento` | Guardará el evento nuevo en la fecha elegida | `POST /api/eventos` | F5 (backend B8 ✅) |
-| `confirmar-borrar-evento` | `a#confirmar-borrar-evento` | Borrará el evento mediante la API | `DELETE /api/eventos/{id}` | F5 (backend B8 ✅) |
+| `lista-anios-escolares` | `ul#lista-anios-escolares` | Cargará los años escolares y marcará el activo desde la API | `GET /api/anios-escolares` | F5b ✅ |
+| `crear-anio-escolar` | `a#crear-anio-escolar` | Abrirá la ventana para crear un año escolar | No aplica (solo `:target`) | F5b ✅ |
+| `activar-anio-escolar` | `a#activar-anio-escolar` | Abrirá la confirmación para activar el año escolar elegido | No aplica (solo `:target`) | F5b ✅ |
+| `navegacion-mes` | `p#navegacion-mes` | Cambiará el mes consultado a la API | `GET /api/anios-escolares/{id}/dias-lectivos` | F5b ✅ |
+| `calendario-mes` | `div#calendario-mes` | Mostrará los eventos propios del mes y los feriados del calendario lectivo | `GET /api/eventos?anioEscolarId={id}` y `GET /api/anios-escolares/{id}/dias-lectivos` | F5b ✅ (backend B8 ✅) |
+| `borrar-evento` | `a#borrar-evento-<id>` (lista `ul[data-js="eventos-mes"]`) | Solo eventos propios del mes, cada uno con «Borrar»; los feriados no se borran | No aplica (solo `:target`) | F5b ✅ (backend B8 ✅) |
+| `crear-evento` | `a#dia-<aaaa-mm-dd>` (solo días del año activo) | Abre la ventana compartida `#ventana-evento` con la fecha elegida | No aplica (solo `:target`) | F5b ✅ (backend B8 ✅) |
+| `form-crear-anio` | `form#form-crear-anio` | Validará las fechas y creará el año escolar mediante la API | `POST /api/anios-escolares` | F5b ✅ |
+| `aceptar-anio` | `button#aceptar-anio` | Guardará el año escolar nuevo mediante la API | `POST /api/anios-escolares` | F5b ✅ |
+| `confirmar-activar-anio` | `a#confirmar-activar-anio` | Activará el año escolar elegido mediante la API | `POST /api/anios-escolares/{id}/activar` | F5b ✅ |
+| `form-crear-evento` | `form#form-crear-evento` | Guardará el evento en la fecha elegida mediante la API | `POST /api/eventos` | F5b ✅ (backend B8 ✅) |
+| `guardar-evento` | `button#guardar-evento` | Guardará el evento nuevo en la fecha elegida | `POST /api/eventos` | F5b ✅ (backend B8 ✅) |
+| `confirmar-borrar-evento` | `a#confirmar-borrar-evento` | Borrará el evento mediante la API | `DELETE /api/eventos/{id}` | F5b ✅ (backend B8 ✅) |
 
 ### `admin/correos.html` — Cola de correos
 
@@ -356,11 +356,11 @@ validación de la pantalla no debe ser la única barrera.
 | --- | --- | --- | --- | --- |
 | `contador-notificaciones` | `a#contador-notificaciones` | Consultará a la API cuántas notificaciones no leídas tiene el administrador | `GET /api/notificaciones` | F1 ✅ |
 | `usuario-actual` | `span#usuario-actual` | Tomará el nombre, el rol y el correo del administrador autenticado desde la API | `GET /api/cuentas/yo` | F1 ✅ |
-| `selector-vista` | `p#selector-vista` | Solo para un Administrador con asignaciones; el backend ya lo permite (B10 ✅), falta la pantalla (F5) | `GET /api/cuentas/yo` y `GET /api/asignaciones` | F5 (backend B10 ✅) |
+| `selector-vista` | `p#selector-vista` | En las pantallas del Administrador aparece si `GET /api/docente/asignaciones` devuelve alguna; en las del docente, `marco.js` lo añade siempre a un Administrador para volver | `GET /api/docente/asignaciones` | F5b ✅ (backend B10 ✅) |
 | `cerrar-sesion` | `a#cerrar-sesion` | Cerrará la sesión en la API y volverá a la pantalla pública | `POST /api/cuentas/logout` | F1 ✅ |
-| `filtros-correos` | `form#filtros-correos` | Consultará la cola de correos en la API con el estado elegido | `GET /api/correos?estado={estado}` | F5 |
-| `buscar-correos` | `button#correos-buscar` | Ejecutará la búsqueda de correos en la API | `GET /api/correos?estado={estado}` | F5 |
-| `tabla-correos` | `div#tabla-correos` | Cargará el resumen de la cola; la API no devuelve el cuerpo del correo | No aplica (respuesta del `GET`) | F5 |
+| `filtros-correos` | `form#filtros-correos` | Consultará la cola de correos en la API con el estado elegido | `GET /api/correos?estado={estado}` | F5b ✅ |
+| `buscar-correos` | `button#correos-buscar` | Ejecutará la búsqueda de correos en la API | `GET /api/correos?estado={estado}` | F5b ✅ |
+| `tabla-correos` | `div#tabla-correos` | Cargará el resumen de la cola; la API no devuelve el cuerpo del correo | No aplica (respuesta del `GET`) | F5b ✅ |
 
 ### `admin/reportes.html` — Reportes
 
@@ -368,14 +368,14 @@ validación de la pantalla no debe ser la única barrera.
 | --- | --- | --- | --- | --- |
 | `contador-notificaciones` | `a#contador-notificaciones` | Consultará a la API cuántas notificaciones no leídas tiene el administrador | `GET /api/notificaciones` | F1 ✅ |
 | `usuario-actual` | `span#usuario-actual` | Tomará el nombre, el rol y el correo del administrador autenticado desde la API | `GET /api/cuentas/yo` | F1 ✅ |
-| `selector-vista` | `p#selector-vista` | Solo para un Administrador con asignaciones; el backend ya lo permite (B10 ✅), falta la pantalla (F5) | `GET /api/cuentas/yo` y `GET /api/asignaciones` | F5 (backend B10 ✅) |
+| `selector-vista` | `p#selector-vista` | En las pantallas del Administrador aparece si `GET /api/docente/asignaciones` devuelve alguna; en las del docente, `marco.js` lo añade siempre a un Administrador para volver | `GET /api/docente/asignaciones` | F5b ✅ (backend B10 ✅) |
 | `cerrar-sesion` | `a#cerrar-sesion` | Cerrará la sesión en la API y volverá a la pantalla pública | `POST /api/cuentas/logout` | F1 ✅ |
-| `filtros-reporte-solicitudes` | `form#filtros-reporte-solicitudes` | Consultará el reporte de solicitudes a la API | `GET /api/reportes/solicitudes-permiso?desde={desde}&hasta={hasta}` | F5 |
-| `consultar-reporte-solicitudes` | `button#consultar-reporte-solicitudes` | Consultará el reporte de solicitudes en la API | `GET /api/reportes/solicitudes-permiso?desde={desde}&hasta={hasta}` | F5 |
-| `tabla-reporte-solicitudes` | `div#tabla-reporte-solicitudes` | Mostrará los totales devueltos por la API | No aplica (respuesta del `GET`) | F5 |
-| `filtros-reporte-asistencia` | `form#filtros-reporte-asistencia` | Consultará el reporte de asistencia a la API | `GET /api/reportes/asistencia?desde={desde}&hasta={hasta}` | F5 |
-| `consultar-reporte-asistencia` | `button#consultar-reporte-asistencia` | Consultará el reporte de asistencia en la API | `GET /api/reportes/asistencia?desde={desde}&hasta={hasta}` | F5 |
-| `tabla-reporte-asistencia` | `div#tabla-reporte-asistencia` | Mostrará el detalle de asistencia devuelto por la API | No aplica (respuesta del `GET`) | F5 |
+| `filtros-reporte-solicitudes` | `form#filtros-reporte-solicitudes` | Consultará el reporte de solicitudes a la API | `GET /api/reportes/solicitudes-permiso?desde={desde}&hasta={hasta}` | F5b ✅ |
+| `consultar-reporte-solicitudes` | `button#consultar-reporte-solicitudes` | Consultará el reporte de solicitudes en la API | `GET /api/reportes/solicitudes-permiso?desde={desde}&hasta={hasta}` | F5b ✅ |
+| `tabla-reporte-solicitudes` | `div#tabla-reporte-solicitudes` | Mostrará los totales devueltos por la API | No aplica (respuesta del `GET`) | F5b ✅ |
+| `filtros-reporte-asistencia` | `form#filtros-reporte-asistencia` | Consultará el reporte de asistencia a la API | `GET /api/reportes/asistencia?desde={desde}&hasta={hasta}` | F5b ✅ |
+| `consultar-reporte-asistencia` | `button#consultar-reporte-asistencia` | Consultará el reporte de asistencia en la API | `GET /api/reportes/asistencia?desde={desde}&hasta={hasta}` | F5b ✅ |
+| `tabla-reporte-asistencia` | `div#tabla-reporte-asistencia` | Mostrará el detalle de asistencia devuelto por la API | No aplica (respuesta del `GET`) | F5b ✅ |
 
 ### `admin/auditoria.html` — Historial de auditoría
 
@@ -383,11 +383,11 @@ validación de la pantalla no debe ser la única barrera.
 | --- | --- | --- | --- | --- |
 | `contador-notificaciones` | `a#contador-notificaciones` | Consultará a la API cuántas notificaciones no leídas tiene el administrador | `GET /api/notificaciones` | F1 ✅ |
 | `usuario-actual` | `span#usuario-actual` | Tomará el nombre, el rol y el correo del administrador autenticado desde la API | `GET /api/cuentas/yo` | F1 ✅ |
-| `selector-vista` | `p#selector-vista` | Solo para un Administrador con asignaciones; el backend ya lo permite (B10 ✅), falta la pantalla (F5) | `GET /api/cuentas/yo` y `GET /api/asignaciones` | F5 (backend B10 ✅) |
+| `selector-vista` | `p#selector-vista` | En las pantallas del Administrador aparece si `GET /api/docente/asignaciones` devuelve alguna; en las del docente, `marco.js` lo añade siempre a un Administrador para volver | `GET /api/docente/asignaciones` | F5b ✅ (backend B10 ✅) |
 | `cerrar-sesion` | `a#cerrar-sesion` | Cerrará la sesión en la API y volverá a la pantalla pública | `POST /api/cuentas/logout` | F1 ✅ |
-| `filtros-auditoria` | `form#filtros-auditoria` | Consultará el historial de auditoría en la API | `GET /api/auditoria?usuarioId={id}&entidad={entidad}&desde={desde}&hasta={hasta}` | F5 |
-| `consultar-auditoria` | `button#auditoria-consultar` | Ejecutará la consulta del historial en la API | `GET /api/auditoria` | F5 |
-| `tabla-auditoria` | `div#tabla-auditoria` | Mostrará el historial devuelto por la API | No aplica (respuesta del `GET`) | F5 |
+| `filtros-auditoria` | `form#filtros-auditoria` | Consultará el historial de auditoría en la API | `GET /api/auditoria?usuarioId={id}&entidad={entidad}&desde={desde}&hasta={hasta}` | F5b ✅ |
+| `consultar-auditoria` | `button#auditoria-consultar` | Ejecutará la consulta del historial en la API | `GET /api/auditoria` | F5b ✅ |
+| `tabla-auditoria` | `div#tabla-auditoria` | Mostrará el historial devuelto por la API | No aplica (respuesta del `GET`) | F5b ✅ |
 
 ### `admin/documentos.html` — Documentos
 
@@ -395,7 +395,7 @@ validación de la pantalla no debe ser la única barrera.
 | --- | --- | --- | --- | --- |
 | `contador-notificaciones` | `a#contador-notificaciones` | Consultará a la API cuántas notificaciones no leídas tiene el administrador | `GET /api/notificaciones` | F1 ✅ |
 | `usuario-actual` | `span#usuario-actual` | Tomará el nombre, el rol y el correo del administrador autenticado desde la API | `GET /api/cuentas/yo` | F1 ✅ |
-| `selector-vista` | `p#selector-vista` | Solo para un Administrador con asignaciones; el backend ya lo permite (B10 ✅), falta la pantalla (F5) | `GET /api/cuentas/yo` y `GET /api/asignaciones` | F5 (backend B10 ✅) |
+| `selector-vista` | `p#selector-vista` | En las pantallas del Administrador aparece si `GET /api/docente/asignaciones` devuelve alguna; en las del docente, `marco.js` lo añade siempre a un Administrador para volver | `GET /api/docente/asignaciones` | F5b ✅ (backend B10 ✅) |
 | `cerrar-sesion` | `a#cerrar-sesion` | Cerrará la sesión en la API y volverá a la pantalla pública | `POST /api/cuentas/logout` | F1 ✅ |
 | `subir-documentos` | `a#subir-documentos` | Abrirá la ventana para seleccionar y subir archivos | No aplica (solo `:target`) | F3 ✅ |
 | `lista-documentos` | `div#lista-documentos` | Cargará los documentos del administrador desde la API | `GET /api/documentos` | F3 ✅ |
@@ -414,7 +414,7 @@ validación de la pantalla no debe ser la única barrera.
 | --- | --- | --- | --- | --- |
 | `contador-notificaciones` | `a#contador-notificaciones` | Consultará a la API cuántas notificaciones no leídas tiene el administrador | `GET /api/notificaciones` | F1 ✅ |
 | `usuario-actual` | `span#usuario-actual` | Tomará el nombre, el rol y el correo del administrador autenticado desde la API | `GET /api/cuentas/yo` | F1 ✅ |
-| `selector-vista` | `p#selector-vista` | Solo para un Administrador con asignaciones; el backend ya lo permite (B10 ✅), falta la pantalla (F5) | `GET /api/cuentas/yo` y `GET /api/asignaciones` | F5 (backend B10 ✅) |
+| `selector-vista` | `p#selector-vista` | En las pantallas del Administrador aparece si `GET /api/docente/asignaciones` devuelve alguna; en las del docente, `marco.js` lo añade siempre a un Administrador para volver | `GET /api/docente/asignaciones` | F5b ✅ (backend B10 ✅) |
 | `cerrar-sesion` | `a#cerrar-sesion` | Cerrará la sesión en la API y volverá a la pantalla pública | `POST /api/cuentas/logout` | F1 ✅ |
 | `lista-notificaciones` | `ul#lista-notificaciones` | Cargará las notificaciones del administrador desde la API | `GET /api/notificaciones` | F3 ✅ |
 | `marcar-leida` | `a#marcar-leida-1`, `a#marcar-leida-2` | Marcará esta notificación como leída mediante la API | `POST /api/notificaciones/{id}/leida` | F3 ✅ |
@@ -427,7 +427,7 @@ validación de la pantalla no debe ser la única barrera.
 | --- | --- | --- | --- | --- |
 | `contador-notificaciones` | `a#contador-notificaciones` | Consultará a la API cuántas notificaciones no leídas tiene el administrador | `GET /api/notificaciones` | F1 ✅ |
 | `usuario-actual` | `span#usuario-actual` | Tomará el nombre, el rol y el correo del administrador autenticado desde la API | `GET /api/cuentas/yo` | F1 ✅ |
-| `selector-vista` | `p#selector-vista` | Solo para un Administrador con asignaciones; el backend ya lo permite (B10 ✅), falta la pantalla (F5) | `GET /api/cuentas/yo` y `GET /api/asignaciones` | F5 (backend B10 ✅) |
+| `selector-vista` | `p#selector-vista` | En las pantallas del Administrador aparece si `GET /api/docente/asignaciones` devuelve alguna; en las del docente, `marco.js` lo añade siempre a un Administrador para volver | `GET /api/docente/asignaciones` | F5b ✅ (backend B10 ✅) |
 | `cerrar-sesion` | `a#cerrar-sesion` | Cerrará la sesión en la API y volverá a la pantalla pública | `POST /api/cuentas/logout` | F1 ✅ |
 | `datos-cuenta` | `section#datos-cuenta` | Cargará los datos del administrador autenticado desde la API | `GET /api/cuentas/yo` | F3 ✅ |
 | `cambiar-contrasena` | `button#cambiar-contrasena` | Abrirá la ventana para cambiar la contraseña | No aplica (solo `:target`) | F3 ✅ |
@@ -440,6 +440,7 @@ validación de la pantalla no debe ser la única barrera.
 2. **Validación suelta del código de recuperación.** Decidido (F2): no se añade endpoint; el código se guarda en sessionStorage y se valida en el paso 3 con /recuperacion/confirmar
 3. **Filtros de listas.** Decidido (F4b2): se filtra en cliente. `calificaciones.html` toma Curso, Sección y Materia de `GET /api/docente/asignaciones` y consulta solo la asignación elegida con `GET /api/docente/asignaciones/{id}/calificaciones`; no se añadieron parámetros nuevos a la API.
 4. **Borradores de calificación (B13 y F4b2 ✅).** El botón «Borrador» registra la nota con `POST /api/calificaciones` y, si ya existe en `Borrador`, la cambia con `PATCH /api/calificaciones/{id}/borrador`: no necesita el permiso `corregir-calificacion` y no cambia el estado. Ya no está pendiente de confirmación.
-5. **Selector de vista (B10/F5).** El backend ya lo permite: un Administrador activo puede recibir asignaciones y usar los endpoints del docente solo sobre las suyas. Falta la pantalla (F5): el selector no es una llamada a la API por sí mismo, depende del rol y de las asignaciones del administrador; se documentó con `GET /api/cuentas/yo` y `GET /api/asignaciones`.
+5. **Selector de vista (B10 y F5b ✅).** `marco.js` deja entrar al Administrador en las páginas `/docente/` (la API solo le devuelve sus propias asignaciones). En sus pantallas el selector «Docente | Administrador» aparece si `GET /api/docente/asignaciones` devuelve alguna; en la vista docente se añade siempre para poder volver.
 6. **Reparto por bloques.** F1 = comunes de todas las páginas: `contador-notificaciones`, `usuario-actual`, `cerrar-sesion` (y la base: sesión, llamadas a la API). F2 = públicas: `index`, `registro`, `recuperar-correo`, `recuperar-codigo`, `recuperar-nueva`. F3 = inicio (docente y administrador), `mi-cuenta`, `documentos` y `notificaciones` de los dos roles. F4 = resto de páginas del docente (`materias`, `cursos`, `curso-estudiantes`, `asistencia`, `asistencia-lista`, `calificar`, `calificaciones`, `solicitudes`). F5a = `usuarios`, `solicitudes`, `materias`, `cursos`, `curso-estudiantes` y `asignaciones` del administrador: las seis pantallas están conectadas ✅ con `js/admin-*.js`. F5b = `calendario`, `correos`, `reportes` y `auditoria` del administrador: siguen pendientes. Estas filas llevan un bloque B: `aviso-edicion` → F4b ✅ (pantalla conectada en F4b1); `borrador`, `enviar`, `publicar`, `recuperacion`, `cerrar`, `corregir` y `recuperacion-nota` → F4b2 ✅ (pantallas `calificar.html` y `calificaciones.html` conectadas); en el calendario, `crear-evento`, `form-crear-evento`, `guardar-evento`, `borrar-evento`, `confirmar-borrar-evento` y `calendario-mes` → F5b (el backend ya lo permite desde B8); en el inicio de los dos roles, `proximos-eventos` → F3 ✅; la columna Mínimo de los RA → F5a ✅ (conectada en `materias.html`; el backend ya lo acepta desde B9); `selector-vista` → F5 (el backend ya lo permite desde B10). Todo lo demás (años escolares, eventos, cola de correos, reportes y auditoría…) va en F5b.
 7. **Decisiones del frontend del Administrador (F5a, 26 nov).** Aprobación de solicitudes sin comentario; sin columna Cédula en la lista de estudiantes del curso; reenvío de activación solo para usuarios Inactivos; `materia-tipo` y `curso-tipo` son `select` con los dos valores del enum y texto legible; grados «1er Grado» … «6to Grado»; `suma-puntos` solo informa «Suma: N de 100» y no bloquea el envío; búsquedas y filtros en cliente, sin parámetros nuevos en la API; la pantalla siempre muestra el `{mensaje}` de la API, sin reglas de negocio en JavaScript; el año escolar activo se toma de `GET /api/anios-escolares` (`esActivo`), no de un endpoint de docente.
+8. **Decisiones del frontend del Administrador (F5b, 28 nov).** Calendario de lunes a viernes con una sola ventana «Crear evento» compartida; los eventos del mes se listan debajo con «Borrar»; si Calendarific no está configurado se avisa y el calendario sigue con los eventos propios. Auditoría: usuario y entidad son `select` (el usuario se elige por correo). Cola de correos con la opción «Enviando». Las fechas con hora que llegan sin zona se tratan como UTC (`js/fechas.js`, RD-11). `pedir()` muestra el `detail` de las respuestas ProblemDetails de años escolares.

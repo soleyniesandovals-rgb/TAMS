@@ -75,8 +75,9 @@
       </div>
     </div>
 
+    <p class="mensaje" data-js="mensaje-pagina" hidden></p>
     <div class="calendario-dias" aria-hidden="true"><span>Lunes</span><span>Martes</span><span>Miércoles</span><span>Jueves</span><span>Viernes</span></div>
-    <!-- JS: pintará los días lectivos, los feriados y los eventos del mes (crear y borrar eventos llegan con el bloque B8) -->
+    <!-- JS: pintará los días de lunes a viernes del mes con los feriados y los eventos propios de la API -->
     <div class="calendario-mes" id="calendario-mes" data-js="calendario-mes">
         <!-- JS: abrirá «Crear evento» en esta fecha -->
         <a class="dia-celda" id="dia-2" data-js="crear-evento" href="#ventana-evento-2"><span class="dia-numero">02</span></a>
@@ -125,7 +126,12 @@
         <span class="dia-celda"></span>
         <span class="dia-celda"></span>
     </div>
-    <p class="campo-ayuda">Pulsa un día para crear un evento. <!-- JS: el evento propio del día 6 tendrá «Borrar» --><a id="borrar-evento-6" data-js="borrar-evento" href="#ventana-borrar-evento">Borrar el evento del día 06</a></p>
+    <p class="campo-ayuda">Pulsa un día del año escolar activo para crear un evento.</p>
+    <p class="campo-ayuda" data-js="aviso-feriados" hidden></p>
+    <!-- JS: listará los eventos propios del mes, cada uno con «Borrar» (los feriados no se borran) -->
+    <ul class="lista-eventos-mes" data-js="eventos-mes">
+      <li><span data-ejemplo>06/11/2026 · Marcha alrededor del centro</span> <a id="borrar-evento-6" data-js="borrar-evento" href="#ventana-borrar-evento">Borrar</a></li>
+    </ul>
 
     <section class="seccion-anios" aria-labelledby="titulo-anios">
       <div class="titulo-pagina-fila">
@@ -149,15 +155,16 @@
           <span class="ventana-modal-esquina">02/11/2026</span>
         </div>
         <div class="ventana-modal-contenido">
-          <!-- JS: guardará el evento en la fecha elegida (bloque B8) -->
+          <!-- JS: guardará el evento en la fecha elegida (POST /api/eventos) -->
           <form id="form-crear-evento-2" data-js="form-crear-evento">
             <label class="texto-oculto" for="evento-texto-2">Qué hay ese día</label>
             <textarea class="campo-entrada" id="evento-texto-2" name="descripcion" rows="3" required></textarea>
+            <p class="mensaje" data-js="mensaje-evento" hidden></p>
           </form>
         </div>
         <div class="ventana-modal-acciones">
           <a class="boton boton-cancelar" href="#">Cancelar</a>
-          <!-- JS: guardará el evento nuevo (bloque B8) -->
+          <!-- JS: guardará el evento nuevo -->
           <button class="boton boton-aceptar" id="guardar-evento-2" data-js="guardar-evento" type="submit" form="form-crear-evento-2">Ok</button>
         </div>
       </div>
@@ -170,7 +177,7 @@
           <span class="ventana-modal-esquina">03/11/2026</span>
         </div>
         <div class="ventana-modal-contenido">
-          <!-- JS: guardará el evento en la fecha elegida (bloque B8) -->
+          <!-- JS: guardará el evento en la fecha elegida (POST /api/eventos) -->
           <form id="form-crear-evento-3" data-js="form-crear-evento">
             <label class="texto-oculto" for="evento-texto-3">Qué hay ese día</label>
             <textarea class="campo-entrada" id="evento-texto-3" name="descripcion" rows="3" required></textarea>
@@ -178,7 +185,7 @@
         </div>
         <div class="ventana-modal-acciones">
           <a class="boton boton-cancelar" href="#">Cancelar</a>
-          <!-- JS: guardará el evento nuevo (bloque B8) -->
+          <!-- JS: guardará el evento nuevo -->
           <button class="boton boton-aceptar" id="guardar-evento-3" data-js="guardar-evento" type="submit" form="form-crear-evento-3">Ok</button>
         </div>
       </div>
@@ -191,7 +198,7 @@
           <span class="ventana-modal-esquina">04/11/2026</span>
         </div>
         <div class="ventana-modal-contenido">
-          <!-- JS: guardará el evento en la fecha elegida (bloque B8) -->
+          <!-- JS: guardará el evento en la fecha elegida (POST /api/eventos) -->
           <form id="form-crear-evento-4" data-js="form-crear-evento">
             <label class="texto-oculto" for="evento-texto-4">Qué hay ese día</label>
             <textarea class="campo-entrada" id="evento-texto-4" name="descripcion" rows="3" required></textarea>
@@ -199,7 +206,7 @@
         </div>
         <div class="ventana-modal-acciones">
           <a class="boton boton-cancelar" href="#">Cancelar</a>
-          <!-- JS: guardará el evento nuevo (bloque B8) -->
+          <!-- JS: guardará el evento nuevo -->
           <button class="boton boton-aceptar" id="guardar-evento-4" data-js="guardar-evento" type="submit" form="form-crear-evento-4">Ok</button>
         </div>
       </div>
@@ -212,7 +219,7 @@
           <span class="ventana-modal-esquina">05/11/2026</span>
         </div>
         <div class="ventana-modal-contenido">
-          <!-- JS: guardará el evento en la fecha elegida (bloque B8) -->
+          <!-- JS: guardará el evento en la fecha elegida (POST /api/eventos) -->
           <form id="form-crear-evento-5" data-js="form-crear-evento">
             <label class="texto-oculto" for="evento-texto-5">Qué hay ese día</label>
             <textarea class="campo-entrada" id="evento-texto-5" name="descripcion" rows="3" required></textarea>
@@ -220,7 +227,7 @@
         </div>
         <div class="ventana-modal-acciones">
           <a class="boton boton-cancelar" href="#">Cancelar</a>
-          <!-- JS: guardará el evento nuevo (bloque B8) -->
+          <!-- JS: guardará el evento nuevo -->
           <button class="boton boton-aceptar" id="guardar-evento-5" data-js="guardar-evento" type="submit" form="form-crear-evento-5">Ok</button>
         </div>
       </div>
@@ -233,7 +240,7 @@
           <span class="ventana-modal-esquina">06/11/2026</span>
         </div>
         <div class="ventana-modal-contenido">
-          <!-- JS: guardará el evento en la fecha elegida (bloque B8) -->
+          <!-- JS: guardará el evento en la fecha elegida (POST /api/eventos) -->
           <form id="form-crear-evento-6" data-js="form-crear-evento">
             <label class="texto-oculto" for="evento-texto-6">Qué hay ese día</label>
             <textarea class="campo-entrada" id="evento-texto-6" name="descripcion" rows="3" required></textarea>
@@ -241,7 +248,7 @@
         </div>
         <div class="ventana-modal-acciones">
           <a class="boton boton-cancelar" href="#">Cancelar</a>
-          <!-- JS: guardará el evento nuevo (bloque B8) -->
+          <!-- JS: guardará el evento nuevo -->
           <button class="boton boton-aceptar" id="guardar-evento-6" data-js="guardar-evento" type="submit" form="form-crear-evento-6">Ok</button>
         </div>
       </div>
@@ -254,7 +261,7 @@
           <span class="ventana-modal-esquina">09/11/2026</span>
         </div>
         <div class="ventana-modal-contenido">
-          <!-- JS: guardará el evento en la fecha elegida (bloque B8) -->
+          <!-- JS: guardará el evento en la fecha elegida (POST /api/eventos) -->
           <form id="form-crear-evento-9" data-js="form-crear-evento">
             <label class="texto-oculto" for="evento-texto-9">Qué hay ese día</label>
             <textarea class="campo-entrada" id="evento-texto-9" name="descripcion" rows="3" required></textarea>
@@ -262,7 +269,7 @@
         </div>
         <div class="ventana-modal-acciones">
           <a class="boton boton-cancelar" href="#">Cancelar</a>
-          <!-- JS: guardará el evento nuevo (bloque B8) -->
+          <!-- JS: guardará el evento nuevo -->
           <button class="boton boton-aceptar" id="guardar-evento-9" data-js="guardar-evento" type="submit" form="form-crear-evento-9">Ok</button>
         </div>
       </div>
@@ -275,7 +282,7 @@
           <span class="ventana-modal-esquina">10/11/2026</span>
         </div>
         <div class="ventana-modal-contenido">
-          <!-- JS: guardará el evento en la fecha elegida (bloque B8) -->
+          <!-- JS: guardará el evento en la fecha elegida (POST /api/eventos) -->
           <form id="form-crear-evento-10" data-js="form-crear-evento">
             <label class="texto-oculto" for="evento-texto-10">Qué hay ese día</label>
             <textarea class="campo-entrada" id="evento-texto-10" name="descripcion" rows="3" required></textarea>
@@ -283,7 +290,7 @@
         </div>
         <div class="ventana-modal-acciones">
           <a class="boton boton-cancelar" href="#">Cancelar</a>
-          <!-- JS: guardará el evento nuevo (bloque B8) -->
+          <!-- JS: guardará el evento nuevo -->
           <button class="boton boton-aceptar" id="guardar-evento-10" data-js="guardar-evento" type="submit" form="form-crear-evento-10">Ok</button>
         </div>
       </div>
@@ -296,7 +303,7 @@
           <span class="ventana-modal-esquina">11/11/2026</span>
         </div>
         <div class="ventana-modal-contenido">
-          <!-- JS: guardará el evento en la fecha elegida (bloque B8) -->
+          <!-- JS: guardará el evento en la fecha elegida (POST /api/eventos) -->
           <form id="form-crear-evento-11" data-js="form-crear-evento">
             <label class="texto-oculto" for="evento-texto-11">Qué hay ese día</label>
             <textarea class="campo-entrada" id="evento-texto-11" name="descripcion" rows="3" required></textarea>
@@ -304,7 +311,7 @@
         </div>
         <div class="ventana-modal-acciones">
           <a class="boton boton-cancelar" href="#">Cancelar</a>
-          <!-- JS: guardará el evento nuevo (bloque B8) -->
+          <!-- JS: guardará el evento nuevo -->
           <button class="boton boton-aceptar" id="guardar-evento-11" data-js="guardar-evento" type="submit" form="form-crear-evento-11">Ok</button>
         </div>
       </div>
@@ -317,7 +324,7 @@
           <span class="ventana-modal-esquina">12/11/2026</span>
         </div>
         <div class="ventana-modal-contenido">
-          <!-- JS: guardará el evento en la fecha elegida (bloque B8) -->
+          <!-- JS: guardará el evento en la fecha elegida (POST /api/eventos) -->
           <form id="form-crear-evento-12" data-js="form-crear-evento">
             <label class="texto-oculto" for="evento-texto-12">Qué hay ese día</label>
             <textarea class="campo-entrada" id="evento-texto-12" name="descripcion" rows="3" required></textarea>
@@ -325,7 +332,7 @@
         </div>
         <div class="ventana-modal-acciones">
           <a class="boton boton-cancelar" href="#">Cancelar</a>
-          <!-- JS: guardará el evento nuevo (bloque B8) -->
+          <!-- JS: guardará el evento nuevo -->
           <button class="boton boton-aceptar" id="guardar-evento-12" data-js="guardar-evento" type="submit" form="form-crear-evento-12">Ok</button>
         </div>
       </div>
@@ -338,7 +345,7 @@
           <span class="ventana-modal-esquina">13/11/2026</span>
         </div>
         <div class="ventana-modal-contenido">
-          <!-- JS: guardará el evento en la fecha elegida (bloque B8) -->
+          <!-- JS: guardará el evento en la fecha elegida (POST /api/eventos) -->
           <form id="form-crear-evento-13" data-js="form-crear-evento">
             <label class="texto-oculto" for="evento-texto-13">Qué hay ese día</label>
             <textarea class="campo-entrada" id="evento-texto-13" name="descripcion" rows="3" required></textarea>
@@ -346,7 +353,7 @@
         </div>
         <div class="ventana-modal-acciones">
           <a class="boton boton-cancelar" href="#">Cancelar</a>
-          <!-- JS: guardará el evento nuevo (bloque B8) -->
+          <!-- JS: guardará el evento nuevo -->
           <button class="boton boton-aceptar" id="guardar-evento-13" data-js="guardar-evento" type="submit" form="form-crear-evento-13">Ok</button>
         </div>
       </div>
@@ -359,7 +366,7 @@
           <span class="ventana-modal-esquina">16/11/2026</span>
         </div>
         <div class="ventana-modal-contenido">
-          <!-- JS: guardará el evento en la fecha elegida (bloque B8) -->
+          <!-- JS: guardará el evento en la fecha elegida (POST /api/eventos) -->
           <form id="form-crear-evento-16" data-js="form-crear-evento">
             <label class="texto-oculto" for="evento-texto-16">Qué hay ese día</label>
             <textarea class="campo-entrada" id="evento-texto-16" name="descripcion" rows="3" required></textarea>
@@ -367,7 +374,7 @@
         </div>
         <div class="ventana-modal-acciones">
           <a class="boton boton-cancelar" href="#">Cancelar</a>
-          <!-- JS: guardará el evento nuevo (bloque B8) -->
+          <!-- JS: guardará el evento nuevo -->
           <button class="boton boton-aceptar" id="guardar-evento-16" data-js="guardar-evento" type="submit" form="form-crear-evento-16">Ok</button>
         </div>
       </div>
@@ -380,7 +387,7 @@
           <span class="ventana-modal-esquina">17/11/2026</span>
         </div>
         <div class="ventana-modal-contenido">
-          <!-- JS: guardará el evento en la fecha elegida (bloque B8) -->
+          <!-- JS: guardará el evento en la fecha elegida (POST /api/eventos) -->
           <form id="form-crear-evento-17" data-js="form-crear-evento">
             <label class="texto-oculto" for="evento-texto-17">Qué hay ese día</label>
             <textarea class="campo-entrada" id="evento-texto-17" name="descripcion" rows="3" required></textarea>
@@ -388,7 +395,7 @@
         </div>
         <div class="ventana-modal-acciones">
           <a class="boton boton-cancelar" href="#">Cancelar</a>
-          <!-- JS: guardará el evento nuevo (bloque B8) -->
+          <!-- JS: guardará el evento nuevo -->
           <button class="boton boton-aceptar" id="guardar-evento-17" data-js="guardar-evento" type="submit" form="form-crear-evento-17">Ok</button>
         </div>
       </div>
@@ -401,7 +408,7 @@
           <span class="ventana-modal-esquina">18/11/2026</span>
         </div>
         <div class="ventana-modal-contenido">
-          <!-- JS: guardará el evento en la fecha elegida (bloque B8) -->
+          <!-- JS: guardará el evento en la fecha elegida (POST /api/eventos) -->
           <form id="form-crear-evento-18" data-js="form-crear-evento">
             <label class="texto-oculto" for="evento-texto-18">Qué hay ese día</label>
             <textarea class="campo-entrada" id="evento-texto-18" name="descripcion" rows="3" required></textarea>
@@ -409,7 +416,7 @@
         </div>
         <div class="ventana-modal-acciones">
           <a class="boton boton-cancelar" href="#">Cancelar</a>
-          <!-- JS: guardará el evento nuevo (bloque B8) -->
+          <!-- JS: guardará el evento nuevo -->
           <button class="boton boton-aceptar" id="guardar-evento-18" data-js="guardar-evento" type="submit" form="form-crear-evento-18">Ok</button>
         </div>
       </div>
@@ -422,7 +429,7 @@
           <span class="ventana-modal-esquina">19/11/2026</span>
         </div>
         <div class="ventana-modal-contenido">
-          <!-- JS: guardará el evento en la fecha elegida (bloque B8) -->
+          <!-- JS: guardará el evento en la fecha elegida (POST /api/eventos) -->
           <form id="form-crear-evento-19" data-js="form-crear-evento">
             <label class="texto-oculto" for="evento-texto-19">Qué hay ese día</label>
             <textarea class="campo-entrada" id="evento-texto-19" name="descripcion" rows="3" required></textarea>
@@ -430,7 +437,7 @@
         </div>
         <div class="ventana-modal-acciones">
           <a class="boton boton-cancelar" href="#">Cancelar</a>
-          <!-- JS: guardará el evento nuevo (bloque B8) -->
+          <!-- JS: guardará el evento nuevo -->
           <button class="boton boton-aceptar" id="guardar-evento-19" data-js="guardar-evento" type="submit" form="form-crear-evento-19">Ok</button>
         </div>
       </div>
@@ -443,7 +450,7 @@
           <span class="ventana-modal-esquina">20/11/2026</span>
         </div>
         <div class="ventana-modal-contenido">
-          <!-- JS: guardará el evento en la fecha elegida (bloque B8) -->
+          <!-- JS: guardará el evento en la fecha elegida (POST /api/eventos) -->
           <form id="form-crear-evento-20" data-js="form-crear-evento">
             <label class="texto-oculto" for="evento-texto-20">Qué hay ese día</label>
             <textarea class="campo-entrada" id="evento-texto-20" name="descripcion" rows="3" required></textarea>
@@ -451,7 +458,7 @@
         </div>
         <div class="ventana-modal-acciones">
           <a class="boton boton-cancelar" href="#">Cancelar</a>
-          <!-- JS: guardará el evento nuevo (bloque B8) -->
+          <!-- JS: guardará el evento nuevo -->
           <button class="boton boton-aceptar" id="guardar-evento-20" data-js="guardar-evento" type="submit" form="form-crear-evento-20">Ok</button>
         </div>
       </div>
@@ -464,7 +471,7 @@
           <span class="ventana-modal-esquina">23/11/2026</span>
         </div>
         <div class="ventana-modal-contenido">
-          <!-- JS: guardará el evento en la fecha elegida (bloque B8) -->
+          <!-- JS: guardará el evento en la fecha elegida (POST /api/eventos) -->
           <form id="form-crear-evento-23" data-js="form-crear-evento">
             <label class="texto-oculto" for="evento-texto-23">Qué hay ese día</label>
             <textarea class="campo-entrada" id="evento-texto-23" name="descripcion" rows="3" required></textarea>
@@ -472,7 +479,7 @@
         </div>
         <div class="ventana-modal-acciones">
           <a class="boton boton-cancelar" href="#">Cancelar</a>
-          <!-- JS: guardará el evento nuevo (bloque B8) -->
+          <!-- JS: guardará el evento nuevo -->
           <button class="boton boton-aceptar" id="guardar-evento-23" data-js="guardar-evento" type="submit" form="form-crear-evento-23">Ok</button>
         </div>
       </div>
@@ -485,7 +492,7 @@
           <span class="ventana-modal-esquina">24/11/2026</span>
         </div>
         <div class="ventana-modal-contenido">
-          <!-- JS: guardará el evento en la fecha elegida (bloque B8) -->
+          <!-- JS: guardará el evento en la fecha elegida (POST /api/eventos) -->
           <form id="form-crear-evento-24" data-js="form-crear-evento">
             <label class="texto-oculto" for="evento-texto-24">Qué hay ese día</label>
             <textarea class="campo-entrada" id="evento-texto-24" name="descripcion" rows="3" required></textarea>
@@ -493,7 +500,7 @@
         </div>
         <div class="ventana-modal-acciones">
           <a class="boton boton-cancelar" href="#">Cancelar</a>
-          <!-- JS: guardará el evento nuevo (bloque B8) -->
+          <!-- JS: guardará el evento nuevo -->
           <button class="boton boton-aceptar" id="guardar-evento-24" data-js="guardar-evento" type="submit" form="form-crear-evento-24">Ok</button>
         </div>
       </div>
@@ -506,7 +513,7 @@
           <span class="ventana-modal-esquina">25/11/2026</span>
         </div>
         <div class="ventana-modal-contenido">
-          <!-- JS: guardará el evento en la fecha elegida (bloque B8) -->
+          <!-- JS: guardará el evento en la fecha elegida (POST /api/eventos) -->
           <form id="form-crear-evento-25" data-js="form-crear-evento">
             <label class="texto-oculto" for="evento-texto-25">Qué hay ese día</label>
             <textarea class="campo-entrada" id="evento-texto-25" name="descripcion" rows="3" required></textarea>
@@ -514,7 +521,7 @@
         </div>
         <div class="ventana-modal-acciones">
           <a class="boton boton-cancelar" href="#">Cancelar</a>
-          <!-- JS: guardará el evento nuevo (bloque B8) -->
+          <!-- JS: guardará el evento nuevo -->
           <button class="boton boton-aceptar" id="guardar-evento-25" data-js="guardar-evento" type="submit" form="form-crear-evento-25">Ok</button>
         </div>
       </div>
@@ -527,7 +534,7 @@
           <span class="ventana-modal-esquina">26/11/2026</span>
         </div>
         <div class="ventana-modal-contenido">
-          <!-- JS: guardará el evento en la fecha elegida (bloque B8) -->
+          <!-- JS: guardará el evento en la fecha elegida (POST /api/eventos) -->
           <form id="form-crear-evento-26" data-js="form-crear-evento">
             <label class="texto-oculto" for="evento-texto-26">Qué hay ese día</label>
             <textarea class="campo-entrada" id="evento-texto-26" name="descripcion" rows="3" required></textarea>
@@ -535,7 +542,7 @@
         </div>
         <div class="ventana-modal-acciones">
           <a class="boton boton-cancelar" href="#">Cancelar</a>
-          <!-- JS: guardará el evento nuevo (bloque B8) -->
+          <!-- JS: guardará el evento nuevo -->
           <button class="boton boton-aceptar" id="guardar-evento-26" data-js="guardar-evento" type="submit" form="form-crear-evento-26">Ok</button>
         </div>
       </div>
@@ -548,7 +555,7 @@
           <span class="ventana-modal-esquina">27/11/2026</span>
         </div>
         <div class="ventana-modal-contenido">
-          <!-- JS: guardará el evento en la fecha elegida (bloque B8) -->
+          <!-- JS: guardará el evento en la fecha elegida (POST /api/eventos) -->
           <form id="form-crear-evento-27" data-js="form-crear-evento">
             <label class="texto-oculto" for="evento-texto-27">Qué hay ese día</label>
             <textarea class="campo-entrada" id="evento-texto-27" name="descripcion" rows="3" required></textarea>
@@ -556,7 +563,7 @@
         </div>
         <div class="ventana-modal-acciones">
           <a class="boton boton-cancelar" href="#">Cancelar</a>
-          <!-- JS: guardará el evento nuevo (bloque B8) -->
+          <!-- JS: guardará el evento nuevo -->
           <button class="boton boton-aceptar" id="guardar-evento-27" data-js="guardar-evento" type="submit" form="form-crear-evento-27">Ok</button>
         </div>
       </div>
@@ -569,7 +576,7 @@
           <span class="ventana-modal-esquina">30/11/2026</span>
         </div>
         <div class="ventana-modal-contenido">
-          <!-- JS: guardará el evento en la fecha elegida (bloque B8) -->
+          <!-- JS: guardará el evento en la fecha elegida (POST /api/eventos) -->
           <form id="form-crear-evento-30" data-js="form-crear-evento">
             <label class="texto-oculto" for="evento-texto-30">Qué hay ese día</label>
             <textarea class="campo-entrada" id="evento-texto-30" name="descripcion" rows="3" required></textarea>
@@ -577,7 +584,7 @@
         </div>
         <div class="ventana-modal-acciones">
           <a class="boton boton-cancelar" href="#">Cancelar</a>
-          <!-- JS: guardará el evento nuevo (bloque B8) -->
+          <!-- JS: guardará el evento nuevo -->
           <button class="boton boton-aceptar" id="guardar-evento-30" data-js="guardar-evento" type="submit" form="form-crear-evento-30">Ok</button>
         </div>
       </div>
@@ -589,11 +596,12 @@
           <h2 class="ventana-modal-titulo" id="titulo-ventana-borrar-evento">Borrar evento</h2>
         </div>
         <div class="ventana-modal-contenido">
-          <p>¿Está seguro de borrar «Marcha alrededor del centro»?</p>
+          <p>¿Está seguro de borrar «<span data-ejemplo>Marcha alrededor del centro</span>»?</p>
+          <p class="mensaje" data-js="mensaje-borrar" hidden></p>
         </div>
         <div class="ventana-modal-acciones">
           <a class="boton boton-cancelar" href="#">Cancelar</a>
-          <!-- JS: borrará el evento mediante la API (bloque B8) -->
+          <!-- JS: borrará el evento mediante la API (DELETE /api/eventos/{id}) -->
           <a class="boton boton-aceptar" id="confirmar-borrar-evento" data-js="confirmar-borrar-evento" href="#">Borrar</a>
         </div>
       </div>
@@ -621,6 +629,7 @@
                 <input class="campo-entrada" id="anio-fin" name="fechaFin" type="date" required>
               </div>
             </div>
+            <p class="mensaje" data-js="mensaje-anio" hidden></p>
           </form>
         </div>
         <div class="ventana-modal-acciones">
@@ -637,7 +646,8 @@
           <h2 class="ventana-modal-titulo" id="titulo-ventana-activar-anio">Activar año escolar</h2>
         </div>
         <div class="ventana-modal-contenido">
-          <p>¿Está seguro de activar 2027-2028? El año activo actual dejará de serlo.</p>
+          <p>¿Está seguro de activar <span data-ejemplo>2027-2028</span>? El año activo actual dejará de serlo.</p>
+          <p class="mensaje" data-js="mensaje-activar" hidden></p>
         </div>
         <div class="ventana-modal-acciones">
           <a class="boton boton-cancelar" href="#">Cancelar</a>
@@ -648,5 +658,6 @@
     </div>
   </main>
   <script type="module" src="../js/marco.js"></script>
+  <script type="module" src="../js/admin-calendario.js"></script>
 </body>
 </html>
