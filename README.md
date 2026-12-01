@@ -957,10 +957,13 @@ El lector lista los suyos en una variable, cuenta y comprueba que el documento
 del docente no aparece:
 
 ```powershell
-$documentosLector = @(curl.exe -s "$base/api/documentos" -H "Authorization: Bearer $($loginLector.token)" | ConvertFrom-Json)
+$documentosLector = Invoke-RestMethod "$base/api/documentos" -Headers @{ Authorization = "Bearer $($loginLector.token)" }
 $documentosLector.Count
 $documentosLector | Where-Object { $_.id -eq $idDoc }
 ```
+
+En PowerShell 5.1, guarda la lista en una variable antes de contarla o
+filtrarla; `@(...)` daría siempre 1.
 
 **Código esperado:** **200** con `0` documentos (la cuenta es nueva) y ninguna
 línea al filtrar por `$idDoc`.
@@ -983,7 +986,7 @@ del docente aparece; después lo descarga:
 $loginAdmin = Invoke-RestMethod -Method Post -Uri "$base/api/cuentas/login" -ContentType "application/json" -Body (@{ correo = "admin@ejemplo.com"; contrasena = "Admin123!" } | ConvertTo-Json)
 $admin = @{ Authorization = "Bearer $($loginAdmin.token)" }
 
-$documentosAdmin = @(curl.exe -s "$base/api/documentos" -H "Authorization: Bearer $($loginAdmin.token)" | ConvertFrom-Json)
+$documentosAdmin = Invoke-RestMethod "$base/api/documentos" -Headers @{ Authorization = "Bearer $($loginAdmin.token)" }
 ($documentosAdmin | Where-Object { $_.id -eq $idDoc }).id
 
 $descarga = Join-Path $env:TEMP "documento-descargado.txt"
@@ -1543,7 +1546,7 @@ operación de cambio de estado pedida sobre `$id`, que quedó cerrada arriba,
 responde **409**. Por ejemplo, intentar enviarla otra vez:
 
 ```powershell
-curl.exe -s -w "`nHTTP %{http_code}`n" -X POST "$base/api/calificaciones/$id/enviar" -H "Authorization: Bearer $($login.token)"
+curl.exe -s -w "`nHTTP %{http_code}`n" -X POST "$base/api/calificaciones/$id/enviar" -H "$($docente.Authorization)"
 ```
 
 **Código esperado:** `HTTP 409` con
