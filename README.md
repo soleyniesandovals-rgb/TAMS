@@ -1546,7 +1546,7 @@ operación de cambio de estado pedida sobre `$id`, que quedó cerrada arriba,
 responde **409**. Por ejemplo, intentar enviarla otra vez:
 
 ```powershell
-curl.exe -s -w "`nHTTP %{http_code}`n" -X POST "$base/api/calificaciones/$id/enviar" -H "$($docente.Authorization)"
+curl.exe -s -w "`nHTTP %{http_code}`n" -X POST "$base/api/calificaciones/$id/enviar" -H "Authorization: $($docente.Authorization)"
 ```
 
 **Código esperado:** `HTTP 409` con
