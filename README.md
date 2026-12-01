@@ -911,6 +911,99 @@ con clave inválida de [Errores controlados](#errores-controlados). Para el
 curl.exe -s -w "`nHTTP %{http_code}`n" "$base/api/anios-escolares/99999/dias-lectivos" -H "Authorization: Bearer $($loginAdmin.token)"
 ```
 
+### Dueño y Administrador
+
+`GET /api/documentos` devuelve solo los documentos propios, salvo para un
+Administrador, que los ve todos (RF-DOC-02). Descargar y eliminar exigen ser el
+dueño o un Administrador (RF-DOC-03, RF-DOC-04); cualquier otro usuario recibe
+**403** con el mismo mensaje controlado. Esta comprobación no usa ids fijos: el
+id del documento sale de la respuesta de la subida.
+
+Registra y activa a un lector Estándar nuevo, con los mismos comandos del
+[frente 1](#1-registro-y-activación-por-correo). El correo
+`lector@ejemplo.com` no se usa en ninguna otra sección:
+
+```powershell
+$registro = @{ nombre = "Lector"; correo = "lector@ejemplo.com"; contrasena = "Lector123!" } | ConvertTo-Json
+$archivoRegistro = Join-Path $env:TEMP "registro-lector.json"
+[IO.File]::WriteAllText($archivoRegistro, $registro)
+curl.exe -s -w "`nHTTP %{http_code}`n" -X POST "$base/api/cuentas/registro" -H "Content-Type: application/json" --data-binary "@$archivoRegistro"
+
+Start-Sleep -Seconds 20
+$linea = docker compose logs --no-color correos | Select-String -SimpleMatch "index.html?activacion=" | Select-Object -Last 1
+$codigo = [regex]::Match($linea.Line, "activacion=([^\s]+)").Groups[1].Value
+Invoke-RestMethod -Method Get -Uri "$base/api/cuentas/activar?codigo=$codigo"
+
+$loginLector = Invoke-RestMethod -Method Post -Uri "$base/api/cuentas/login" -ContentType "application/json" -Body (@{ correo = "lector@ejemplo.com"; contrasena = "Lector123!" } | ConvertTo-Json)
+```
+
+**Código esperado:** **201** al registrar, **200** al activar y **200** al
+iniciar sesión.
+
+El docente sube un documento nuevo y guarda el id que devuelve la respuesta:
+
+```powershell
+$archivoDocente = Join-Path $env:TEMP "documento-propietario.txt"
+[IO.File]::WriteAllText($archivoDocente, "Documento del docente para la prueba de propiedad.")
+$subida = curl.exe -s -X POST "$base/api/documentos" -H "Authorization: Bearer $($login.token)" -F "archivo=@$archivoDocente;type=text/plain"
+$idDoc = ($subida | ConvertFrom-Json).id
+$idDoc
+```
+
+**Código esperado:** **201** y el `id` del documento nuevo. Usa siempre
+`$idDoc`; no hay ningún id fijo en esta subsección.
+
+El lector lista los suyos en una variable, cuenta y comprueba que el documento
+del docente no aparece:
+
+```powershell
+$documentosLector = @(curl.exe -s "$base/api/documentos" -H "Authorization: Bearer $($loginLector.token)" | ConvertFrom-Json)
+$documentosLector.Count
+$documentosLector | Where-Object { $_.id -eq $idDoc }
+```
+
+**Código esperado:** **200** con `0` documentos (la cuenta es nueva) y ninguna
+línea al filtrar por `$idDoc`.
+
+El lector intenta descargarlo y eliminarlo: las dos operaciones se rechazan
+antes de tocar el archivo.
+
+```powershell
+curl.exe -s -w "`nHTTP %{http_code}`n" "$base/api/documentos/$idDoc/descargar" -H "Authorization: Bearer $($loginLector.token)"
+curl.exe -s -w "`nHTTP %{http_code}`n" -X DELETE "$base/api/documentos/$idDoc" -H "Authorization: Bearer $($loginLector.token)"
+```
+
+**Código esperado:** **403** en las dos, con
+`{"mensaje":"No tienes permiso para acceder a este documento."}`.
+
+El Administrador inicia sesión, lista todos los documentos y comprueba que el
+del docente aparece; después lo descarga:
+
+```powershell
+$loginAdmin = Invoke-RestMethod -Method Post -Uri "$base/api/cuentas/login" -ContentType "application/json" -Body (@{ correo = "admin@ejemplo.com"; contrasena = "Admin123!" } | ConvertTo-Json)
+$admin = @{ Authorization = "Bearer $($loginAdmin.token)" }
+
+$documentosAdmin = @(curl.exe -s "$base/api/documentos" -H "Authorization: Bearer $($loginAdmin.token)" | ConvertFrom-Json)
+($documentosAdmin | Where-Object { $_.id -eq $idDoc }).id
+
+$descarga = Join-Path $env:TEMP "documento-descargado.txt"
+curl.exe -s -o $descarga -w "`nHTTP %{http_code}`n" "$base/api/documentos/$idDoc/descargar" -H "Authorization: Bearer $($loginAdmin.token)"
+Get-Content $descarga
+```
+
+**Código esperado:** **200** al listar, `$idDoc` al filtrar, **200** al
+descargar y el contenido
+`Documento del docente para la prueba de propiedad.`.
+
+Al final, el Administrador elimina el documento:
+
+```powershell
+curl.exe -s -w "`nHTTP %{http_code}`n" -X DELETE "$base/api/documentos/$idDoc" -H "Authorization: Bearer $($loginAdmin.token)"
+```
+
+**Código esperado:** **204**, sin cuerpo. El borrado es lógico: el documento
+deja de listarse y el archivo físico se conserva (RF-DOC-04).
+
 ## Ejecución local con .NET (alternativa)
 
 El contenedor es la vía recomendada. Esta sección conserva la ejecución
