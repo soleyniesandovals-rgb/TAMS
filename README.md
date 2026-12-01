@@ -1445,6 +1445,19 @@ $r = Invoke-RestMethod -Method Post -Uri "$base/api/calificaciones/$idBajo/cerra
 **Código esperado:** **200** y `estado = "Cerrada"`. Si falta
 `puntajeRecuperacion` o está fuera de 0 a 100, devuelve **409**.
 
+`Cerrada` es terminal (RF-NEG-05): no sale ninguna transición. Cualquier
+operación de cambio de estado pedida sobre `$id`, que quedó cerrada arriba,
+responde **409**. Por ejemplo, intentar enviarla otra vez:
+
+```powershell
+curl.exe -s -w "`nHTTP %{http_code}`n" -X POST "$base/api/calificaciones/$id/enviar" -H "Authorization: Bearer $($login.token)"
+```
+
+**Código esperado:** `HTTP 409` con
+`{"mensaje":"No se permite pasar de Cerrada a Enviada. Motivo: la transición no está habilitada en la máquina de estados."}`.
+El estado no cambia; publicar o cerrar de nuevo responden **409** con el mismo
+mensaje, nombrando el destino pedido.
+
 ### 6. Corregir puntaje
 
 Como la calificación `$id` quedó en `Cerrada` en la operación 5, crea una
