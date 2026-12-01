@@ -58,6 +58,9 @@ async function iniciarMarco() {
 }
 
 function aplicarUsuario(usuario) {
+  const inicial = (usuario?.nombre ?? "").trim().charAt(0);
+  const correoUsuario = usuario?.correo ?? "";
+
   const nombrePanel = document.querySelector(".panel-desplegable-nombre");
   if (nombrePanel) {
     const rol = usuario?.rol === "Administrador" ? "Administrador" : "Docente";
@@ -65,21 +68,35 @@ function aplicarUsuario(usuario) {
     nombrePanel.removeAttribute("data-ejemplo");
   }
 
+  const inicialPanel = document.querySelector(
+    ".panel-desplegable-cabecera .inicial-usuario",
+  );
+  if (inicialPanel) {
+    inicialPanel.textContent = inicial;
+    inicialPanel.removeAttribute("data-ejemplo");
+  }
+
+  const correoPanel = document.querySelector(".panel-desplegable-correo");
+  if (correoPanel) {
+    correoPanel.textContent = correoUsuario;
+    correoPanel.removeAttribute("data-ejemplo");
+  }
+
   const contenedor = document.querySelector('[data-js="usuario-actual"]');
   if (!contenedor) {
     return;
   }
 
-  const inicial = contenedor.querySelector(".inicial-usuario");
-  if (inicial) {
-    inicial.textContent = (usuario?.nombre ?? "").trim().charAt(0);
-    inicial.removeAttribute("data-ejemplo");
+  const inicialBarra = contenedor.querySelector(".inicial-usuario");
+  if (inicialBarra) {
+    inicialBarra.textContent = inicial;
+    inicialBarra.removeAttribute("data-ejemplo");
   }
 
-  const correo = contenedor.querySelector(".correo-usuario");
-  if (correo) {
-    correo.textContent = usuario?.correo ?? "";
-    correo.removeAttribute("data-ejemplo");
+  const correoBarra = contenedor.querySelector(".correo-usuario");
+  if (correoBarra) {
+    correoBarra.textContent = correoUsuario;
+    correoBarra.removeAttribute("data-ejemplo");
   }
 }
 
