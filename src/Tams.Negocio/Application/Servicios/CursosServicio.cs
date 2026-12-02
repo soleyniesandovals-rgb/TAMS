@@ -1,6 +1,7 @@
 using Core.ControlAcceso.Domain.Excepciones;
 using Microsoft.EntityFrameworkCore;
 using Tams.Negocio.Application.Modelos;
+using Tams.Negocio.Domain;
 using Tams.Negocio.Domain.Entidades;
 using Tams.Negocio.Domain.Enums;
 using Tams.Negocio.Infrastructura.Persistence;
@@ -60,8 +61,7 @@ public class CursosServicio(TamsDbContext context) : ICursosServicio
         else if (!string.IsNullOrWhiteSpace(tipoTecnico))
         {
             // El tipo técnico es opcional, pero si viene debe ser un valor del enum.
-            if (!Enum.TryParse<TipoTecnico>(tipoTecnico.Trim(), ignoreCase: true, out var tipo)
-                || !Enum.IsDefined(tipo))
+            if (!ReglasNombreEnum.TryObtener<TipoTecnico>(tipoTecnico, out var tipo))
             {
                 throw new ReglaNegocioExcepcion(
                     "El tipo técnico debe ser ComercioYMercadeo o DesarrolloAdministracionAplicacionesInformaticas.",
