@@ -291,6 +291,30 @@ public class MateriasServicioTests
     }
 
     [Fact]
+    public async Task RD_07_CrearTecnica_ConTipoTecnicoNumerico_Lanza400YNoGuardaNada()
+    {
+        // Preparar
+        await using var contexto = CrearContexto();
+        var servicio = new MateriasServicio(contexto);
+
+        // Actuar: "1" es el valor de DesarrolloAdministracionAplicacionesInformaticas,
+        // pero no es un nombre válido del tipo técnico.
+        var excepcion = await Assert.ThrowsAsync<ReglaNegocioExcepcion>(() =>
+            servicio.CrearAsync(
+                "Programación",
+                esTecnica: true,
+                tipoTecnico: "1",
+                resultadosAprendizaje: [Ra(1, 100, "RA 1")]));
+
+        // Verificar
+        Assert.Equal(400, excepcion.CodigoHttp);
+        Assert.Equal(
+            "El tipo técnico es obligatorio en una materia técnica y debe ser ComercioYMercadeo o DesarrolloAdministracionAplicacionesInformaticas.",
+            excepcion.Message);
+        await AssertSinDatosAsync(contexto);
+    }
+
+    [Fact]
     public async Task Crear_TecnicaSinRa_Lanza400YNoGuardaNada()
     {
         // Preparar

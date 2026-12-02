@@ -494,6 +494,35 @@ public class AsistenciasServicioTests
     }
 
     [Fact]
+    public async Task RD_07_GuardarLista_ConEstadoNumerico_Lanza400YNoGuarda()
+    {
+        // Preparar
+        await using var contexto = CrearContexto();
+        await SembrarEscenarioAsync(contexto);
+        var servicio = CrearServicio(contexto);
+
+        // Actuar: "1" es el valor de Ausente, pero no es un nombre válido del estado.
+        var excepcion = await Assert.ThrowsAsync<ReglaNegocioExcepcion>(() =>
+            servicio.GuardarListaAsync(
+                10,
+                1,
+                FechaLista,
+                [
+                    new(1, "Presente", null),
+                    new(2, "1", null),
+                    new(3, "Tardanza", null),
+                    new(4, "Excusa", null),
+                ]));
+
+        // Verificar
+        Assert.Equal(400, excepcion.CodigoHttp);
+        Assert.Equal(
+            "El estado debe ser Presente, Ausente, Tardanza o Excusa.",
+            excepcion.Message);
+        Assert.Empty(await contexto.Asistencias.AsNoTracking().ToListAsync());
+    }
+
+    [Fact]
     public void RegistroAsistenciaResumen_NoExponeCedula()
     {
         // Actuar

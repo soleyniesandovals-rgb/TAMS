@@ -1,6 +1,7 @@
 using Core.ControlAcceso.Domain.Excepciones;
 using Microsoft.EntityFrameworkCore;
 using Tams.Negocio.Application.Modelos;
+using Tams.Negocio.Domain;
 using Tams.Negocio.Domain.Entidades;
 using Tams.Negocio.Domain.Enums;
 using Tams.Negocio.Infrastructura.Persistence;
@@ -49,8 +50,7 @@ public class MateriasServicio(TamsDbContext context) : IMateriasServicio
         }
         else
         {
-            if (!Enum.TryParse<TipoTecnico>(tipoTecnico?.Trim(), ignoreCase: true, out var tipo)
-                || !Enum.IsDefined(tipo))
+            if (!ReglasNombreEnum.TryObtener<TipoTecnico>(tipoTecnico, out var tipo))
             {
                 throw new ReglaNegocioExcepcion(
                     "El tipo técnico es obligatorio en una materia técnica y debe ser ComercioYMercadeo o DesarrolloAdministracionAplicacionesInformaticas.",

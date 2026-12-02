@@ -81,6 +81,26 @@ public class CursosServicioTests
     }
 
     [Fact]
+    public async Task RD_07_CrearCurso_ConTipoTecnicoNumerico_Lanza400YNoGuarda()
+    {
+        // Preparar
+        await using var contexto = CrearContexto();
+        var anio = await SembrarAnioAsync(contexto);
+        var servicio = new CursosServicio(contexto);
+
+        // Actuar: "0" es el valor de ComercioYMercadeo, pero no es un nombre válido.
+        var excepcion = await Assert.ThrowsAsync<ReglaNegocioExcepcion>(() =>
+            servicio.CrearCursoAsync("1er Grado", "A", esTecnico: true, tipoTecnico: "0", anio.Id));
+
+        // Verificar
+        Assert.Equal(400, excepcion.CodigoHttp);
+        Assert.Equal(
+            "El tipo técnico debe ser ComercioYMercadeo o DesarrolloAdministracionAplicacionesInformaticas.",
+            excepcion.Message);
+        Assert.Empty(await contexto.Cursos.AsNoTracking().ToListAsync());
+    }
+
+    [Fact]
     public async Task CrearCurso_ConGradoVacio_Lanza400YNoGuarda()
     {
         // Preparar

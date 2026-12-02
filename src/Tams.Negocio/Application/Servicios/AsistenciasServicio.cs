@@ -1,6 +1,7 @@
 using Core.ControlAcceso.Domain.Excepciones;
 using Microsoft.EntityFrameworkCore;
 using Tams.Negocio.Application.Modelos;
+using Tams.Negocio.Domain;
 using Tams.Negocio.Domain.Entidades;
 using Tams.Negocio.Domain.Enums;
 using Tams.Negocio.Infrastructura.Persistence;
@@ -117,8 +118,7 @@ public class AsistenciasServicio(
 
         foreach (var registro in registros)
         {
-            if (!Enum.TryParse<EstadoAsistencia>(registro.Estado, ignoreCase: true, out var estado)
-                || !Enum.IsDefined(estado))
+            if (!ReglasNombreEnum.TryObtener<EstadoAsistencia>(registro.Estado, out var estado))
             {
                 throw new ReglaNegocioExcepcion(
                     "El estado debe ser Presente, Ausente, Tardanza o Excusa.",

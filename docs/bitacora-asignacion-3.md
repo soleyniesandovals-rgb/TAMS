@@ -125,3 +125,15 @@ Después de la corrección, H1 responde 200 con `[]`; `?estado=0` y `?estado=Pen
 | H2 | Correos; Reportes y Documentos (rol del token) | baja | `4599bf6` | 19 (`A3_H2`) | C-17 y `AGENTS.md` |
 | H3 | Permisos / Notificaciones | baja | `fc26527` | 3 (`A3_H3`) | C-01 |
 | H4 | Notificaciones / API | media | `79a6d1d` | 2 (`A3_H4`) | Criterios (primer párrafo) y `AGENTS.md` |
+
+## Corrección posterior a la entrega (2 dic 2026)
+
+**Observación del profesor:** «Aplicar la regla de nombres exactos a Enum.TryParse en Tams.Negocio (AsistenciasServicio.cs:119, CursosServicio.cs:63, MateriasServicio.cs:52) o justificar por qué no aplica».
+
+**Por qué aplicaba:** las tres lecturas usaban `Enum.TryParse` con `Enum.IsDefined`, que aceptan textos numéricos como "0" o "1" y los convierten en un valor definido del enum (por ejemplo, `tipoTecnico` "0" pasaba a `ComercioYMercadeo` y un estado de asistencia "1" pasaba a un estado válido), aunque no son nombres del enum.
+
+**Corrección:** se agregó `src/Tams.Negocio/Domain/ReglasNombreEnum.cs` con `TryObtener<TEnum>(string?, out TEnum)`, que solo acepta los nombres de `Enum.GetNames<TEnum>()`, sin distinguir mayúsculas y recortando espacios, y devuelve `false` para null, vacío, números y combinaciones con comas. Se usó en `AsistenciasServicio` (estado de la lista), `CursosServicio` (tipo técnico del curso) y `MateriasServicio` (tipo técnico de la materia), sin cambiar los mensajes 400 ni ninguna otra lógica.
+
+**Pruebas añadidas:** `tests/Tests.Negocio/RD_07_ReglasNombreEnumTests.cs` con teorías para `EstadoAsistencia` y `TipoTecnico` (acepta nombres en otras mayúsculas y con espacios; rechaza "0", "1", "-1", "99", "Presente,Ausente", "", "   ", null y "Enfermo"), y una prueba en cada uno de `AsistenciasServicioTests`, `CursosServicioTests` y `MateriasServicioTests` para confirmar el 400 y que no se guarda nada con un estado o un tipo técnico numérico.
+
+**Commits:** `f3669b1` (método y tres servicios), `77d7dd2` (pruebas) y el commit de documentación que añade esta sección.
